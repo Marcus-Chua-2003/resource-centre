@@ -2,6 +2,8 @@
 # Resource Centre System
 # ============================================================
 
+
+
 c = [
     ["C001", "Nikon COOLPIX L32", "Yes", ""],
     ["C002", "Canon PowerShot A4000 IS", "Yes", ""],
@@ -12,6 +14,13 @@ l = [
     ["L002", "ASUS Vivobook", "Yes", ""],
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
+
+def count_available(items):
+    count = 0
+    for item in items:
+        if item[2] == "Yes":
+            count = count + 1
+            return count
 
 
 def menu():
@@ -130,6 +139,10 @@ def go():
                         print("Laptop", tag, "returned.")
             else:
                 print("Invalid item type.")
+
+        elif x == 5:
+            print("Cameras available:", count_available(c))
+            print("Laptops available:", count_available(l))
 
         else:
             print("Invalid choice.")
